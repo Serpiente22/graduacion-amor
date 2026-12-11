@@ -12,12 +12,15 @@ import Estetoscopio from "./Estetoscopio";
 import Moneda from "./Moneda";
 import Confeti from "./Confeti";
 
+// En GPUs de celular el MSAA del postprocesado parpadea
+const MOVIL = matchMedia("(pointer: coarse)").matches || innerWidth < 768;
+
 export default function Escena() {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={MOVIL ? [1, 1.5] : [1, 1.75]}
       camera={{ position: [0, 0, 8], fov: 45, near: 0.1, far: 200 }}
-      gl={{ antialias: false, powerPreference: "high-performance" }}
+      gl={{ antialias: false, alpha: false, stencil: false, powerPreference: "high-performance" }}
     >
       <color attach="background" args={["#05061a"]} />
       <ambientLight intensity={0.35} />
@@ -41,7 +44,7 @@ export default function Escena() {
       <Confeti />
       <Sparkles count={45} scale={[9, 9, 4]} size={2.2} speed={0.25} opacity={0.7} color="#ffc2d1" />
 
-      <EffectComposer multisampling={4}>
+      <EffectComposer multisampling={MOVIL ? 0 : 4}>
         <Bloom mipmapBlur intensity={1.1} luminanceThreshold={0.75} luminanceSmoothing={0.25} />
         <Vignette darkness={0.55} offset={0.25} />
       </EffectComposer>

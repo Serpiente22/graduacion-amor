@@ -66,7 +66,7 @@ export default function Carta() {
                 transition={{ duration: 0.9 }}
               >
                 <p className="italic text-white/70">{carta.despedida}</p>
-                <p className="font-guion text-4xl leading-tight text-rosa-200">{carta.firma}</p>
+                <p className="mt-1 font-guion text-[2rem] leading-[1.15] text-rosa-200">{carta.firma}</p>
               </motion.div>
             )}
           </AnimatePresence>

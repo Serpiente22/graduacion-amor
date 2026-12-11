@@ -18,7 +18,7 @@ export const CONTENIDO = {
       "Estoy orgullosísimo de ti. Hoy y siempre voy a estar aquí, aplaudiéndote más fuerte que nadie.",
     ],
     despedida: "Con todo mi amor,",
-    firma: "Tu novio, que te admira",
+    firma: "De parte de quien más te admira y desea en el mundo",
   },
   rincon: {
     titulo: "Nuestro rincón",

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export type Vista = "puerta" | "intro" | "carta" | "hub" | "calendario" | "moneda";
-export type Lado = "cara" | "sello";
+export type Lado = "cara" | "cruz";
 
 // Línea de tiempo de la intro, en segundos desde que toca el corazón
 export const T = {
@@ -53,7 +53,7 @@ export const useEstado = create<Estado>((set, get) => ({
     const bit = crypto.getRandomValues(new Uint32Array(1))[0] & 1;
     set({
       aterrizado: false,
-      lanzamiento: { id: (lanzamiento?.id ?? 0) + 1, resultado: bit ? "cara" : "sello" },
+      lanzamiento: { id: (lanzamiento?.id ?? 0) + 1, resultado: bit ? "cara" : "cruz" },
     });
   },
   aterrizar: () => set({ aterrizado: true }),

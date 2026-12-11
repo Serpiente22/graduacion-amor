@@ -9,12 +9,12 @@ interface Tiro {
   id: number;
   lado: Lado;
   cara: string;
-  sello: string;
+  cruz: string;
   t: number;
 }
 
-const CLAVE_OPC = "moneda-opciones";
-const CLAVE_HIST = "moneda-historial";
+const CLAVE_OPC = "moneda-opciones-v2";
+const CLAVE_HIST = "moneda-historial-v2";
 let ultimoGuardado = 0;
 
 function leer<T>(k: string, def: T): T {
@@ -29,7 +29,7 @@ export default function MonedaUI() {
   const lanzamiento = useEstado((s) => s.lanzamiento);
   const aterrizado = useEstado((s) => s.aterrizado);
   const lanzar = useEstado((s) => s.lanzar);
-  const [opc, setOpc] = useState(() => leer(CLAVE_OPC, { cara: "", sello: "" }));
+  const [opc, setOpc] = useState(() => leer(CLAVE_OPC, { cara: "", cruz: "" }));
   const [hist, setHist] = useState<Tiro[]>(() => leer<Tiro[]>(CLAVE_HIST, []));
   const girando = !!lanzamiento && !aterrizado;
 
@@ -43,7 +43,7 @@ export default function MonedaUI() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setHist((h) => {
       const sig = [
-        { id: lanzamiento.id, lado: lanzamiento.resultado, cara: opc.cara, sello: opc.sello, t: Date.now() },
+        { id: lanzamiento.id, lado: lanzamiento.resultado, cara: opc.cara, cruz: opc.cruz, t: Date.now() },
         ...h,
       ].slice(0, 20);
       localStorage.setItem(CLAVE_HIST, JSON.stringify(sig));
@@ -54,7 +54,7 @@ export default function MonedaUI() {
   }, [lanzamiento, aterrizado]);
 
   const ultimo = aterrizado && lanzamiento ? lanzamiento.resultado : null;
-  const ganadora = ultimo ? (ultimo === "cara" ? opc.cara : opc.sello) : "";
+  const ganadora = ultimo ? (ultimo === "cara" ? opc.cara : opc.cruz) : "";
 
   return (
     <motion.div
@@ -64,7 +64,7 @@ export default function MonedaUI() {
       exit={{ opacity: 0 }}
     >
       <div className="pointer-events-auto mx-auto w-full max-w-md px-4">
-        <Barra titulo="Cara o sello" />
+        <Barra titulo="Cara o cruz" />
       </div>
 
       <div className="flex-1" />
@@ -91,7 +91,7 @@ export default function MonedaUI() {
               >
                 <p className="text-[11px] uppercase tracking-[0.4em] text-oro-300">Salió {ultimo}</p>
                 <p className="texto-oro font-titulo text-4xl font-semibold italic">
-                  {ganadora ? `¡${ganadora}!` : ultimo === "cara" ? "¡Cara!" : "¡Sello!"}
+                  {ganadora ? `¡${ganadora}!` : ultimo === "cara" ? "¡Cara!" : "¡Cruz!"}
                 </p>
               </motion.div>
             ) : (
@@ -112,12 +112,12 @@ export default function MonedaUI() {
             onChange={(v) => setOpc((o) => ({ ...o, cara: v }))}
           />
           <Opcion
-            etiqueta="Sello"
+            etiqueta="Cruz"
             color="text-menta-300"
-            valor={opc.sello}
+            valor={opc.cruz}
             ph="Ej: Sushi"
-            gana={ultimo === "sello"}
-            onChange={(v) => setOpc((o) => ({ ...o, sello: v }))}
+            gana={ultimo === "cruz"}
+            onChange={(v) => setOpc((o) => ({ ...o, cruz: v }))}
           />
         </div>
 
@@ -141,9 +141,9 @@ export default function MonedaUI() {
                 <li key={`${h.id}-${h.t}`} className="flex items-center justify-between gap-2 text-white/70">
                   <span className="truncate">
                     <b className={h.lado === "cara" ? "text-rosa-300" : "text-menta-300"}>
-                      {h.lado === "cara" ? "Cara" : "Sello"}
+                      {h.lado === "cara" ? "Cara" : "Cruz"}
                     </b>
-                    {(h.cara || h.sello) && ` · ${(h.lado === "cara" ? h.cara : h.sello) || "—"}`}
+                    {(h.cara || h.cruz) && ` · ${(h.lado === "cara" ? h.cara : h.cruz) || "—"}`}
                   </span>
                   <span className="shrink-0 text-xs text-white/35">
                     {new Date(h.t).toLocaleString("es", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}

@@ -53,7 +53,7 @@ export default function Hub() {
           onClick={() => ir("moneda")}
           icono={<IconoMoneda />}
           color="from-oro-300/30 to-oro-400/10 text-oro-200"
-          titulo="Cara o sello"
+          titulo="Cara o cruz"
           sub="Para cuando no nos decidimos"
         />
 

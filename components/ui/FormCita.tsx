@@ -42,7 +42,7 @@ export default function FormCita({
         onClick={onCerrar}
       />
       <motion.form
-        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92dvh] max-w-md overflow-y-auto rounded-t-[2rem] border-t border-white/15 bg-[#0d0f2b]/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl"
+        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92dvh] max-w-md overflow-y-auto rounded-t-[2rem] border-t border-white/15 bg-[#0d0f2b] px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3"
         initial={{ y: "100%" }}
         animate={{ y: 0 }}
         exit={{ y: "100%" }}

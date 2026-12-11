@@ -99,7 +99,7 @@ function dibujarCara(lado: Lado, modo: Modo) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = "bold 40px Georgia, serif";
-  ctx.fillText(lado === "cara" ? "CARA" : "SELLO", c, c + 150);
+  ctx.fillText(lado === "cara" ? "CARA" : "CRUZ", c, c + 150);
 
   const arco = lado === "cara" ? "TE AMO" : "ENFERMERA";
   ctx.font = "bold 34px Georgia, serif";
@@ -162,7 +162,7 @@ export default function Moneda() {
       canto: new THREE.MeshStandardMaterial({ ...oro, bumpMap: estriasCanto(), bumpScale: 1.2 }),
       borde: new THREE.MeshStandardMaterial(oro),
       cara: cara("cara"),
-      sello: cara("sello"),
+      cruz: cara("cruz"),
     };
   }, []);
 
@@ -184,7 +184,7 @@ export default function Moneda() {
       a.desde = g.rotation.x;
       const vueltas = 5 + Math.floor(Math.random() * 2);
       const baseVuelta = a.desde - (((a.desde % TAU) + TAU) % TAU);
-      a.hasta = baseVuelta + vueltas * TAU + (lanzamiento.resultado === "sello" ? Math.PI : 0);
+      a.hasta = baseVuelta + vueltas * TAU + (lanzamiento.resultado === "cruz" ? Math.PI : 0);
       a.activo = true;
     }
 
@@ -232,7 +232,7 @@ export default function Moneda() {
           <mesh position-z={H / 2} material={mats.cara}>
             <circleGeometry args={[R, 96]} />
           </mesh>
-          <mesh position-z={-H / 2} rotation-x={Math.PI} material={mats.sello}>
+          <mesh position-z={-H / 2} rotation-x={Math.PI} material={mats.cruz}>
             <circleGeometry args={[R, 96]} />
           </mesh>
           <mesh position-z={H / 2} material={mats.borde}>
